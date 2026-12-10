@@ -1,7 +1,5 @@
-
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
 
 <meta charset="UTF-8">
@@ -196,7 +194,7 @@ section {
     filter: drop-shadow(0 2px 2px #42574444);
 }
 
-/* SELLO DE LACRE DEFINITIVO */
+/* SELLO DE LACRE */
 
 .envelope .seal {
     position: absolute;
@@ -432,6 +430,7 @@ button[hidden] {
     .date {
         gap: 12px;
     }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -445,6 +444,7 @@ button[hidden] {
         opacity: 1;
         transform: none;
     }
+
 }
 
 </style>
@@ -453,7 +453,7 @@ button[hidden] {
 
 <body>
 
-<!-- DECORACIÓN FLORAL ORIGINAL -->
+<!-- DECORACIÓN FLORAL -->
 
 <svg xmlns="http://www.w3.org/2000/svg"
      width="0"
@@ -598,8 +598,7 @@ button[hidden] {
                                     x1="0" y1="0"
                                     x2="1" y2="1">
 
-                        <stop stop-color="#BD CBB4"
-                              style="stop-color:#BDCBB4"/>
+                        <stop stop-color="#BDCBB4"/>
 
                         <stop offset="1"
                               stop-color="#8FA488"/>
@@ -669,7 +668,7 @@ button[hidden] {
 
             </svg>
 
-            <!-- NUESTRO SELLO DEFINITIVO -->
+            <!-- SELLO DEFINITIVO -->
 
             <button id="open"
                     class="seal"
@@ -752,7 +751,7 @@ button[hidden] {
 
 </section>
 
-<!-- FOTOGRAFÍA PRINCIPAL -->
+<!-- FOTOGRAFÍA PRINCIPAL EN BLANCO Y NEGRO -->
 
 <div class="photo bw">
 
@@ -832,6 +831,8 @@ button[hidden] {
 
     <div class="gallery reveal">
 
+        <!-- FOTO 1 EN BLANCO Y NEGRO -->
+
         <div class="photo bw">
 
             <span class="placeholder">
@@ -843,6 +844,8 @@ button[hidden] {
                  onerror="this.hidden=true">
 
         </div>
+
+        <!-- FOTO 2 A COLOR -->
 
         <div class="photo">
 
@@ -856,14 +859,16 @@ button[hidden] {
 
         </div>
 
-        <div class="photo bw">
+        <!-- FOTO 3 ISLA DE PASCUA A COLOR -->
+
+        <div class="photo">
 
             <span class="placeholder">
                 Nuestro para siempre
             </span>
 
             <img src="foto3.jpg"
-                 alt="Nuestro para siempre"
+                 alt="Isabel y Víctor en Isla de Pascua"
                  onerror="this.hidden=true">
 
         </div>
@@ -1001,8 +1006,7 @@ button[hidden] {
 
 /* CONFIGURACIÓN DE MÚSICA */
 
-// Cambiar a 'musica.mp3' cuando
-// incorporemos nuestra canción autorizada.
+// Pendiente incorporar nuestra canción.
 
 const musicFile = '';
 
