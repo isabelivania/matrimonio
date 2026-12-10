@@ -1,249 +1,969 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Isabel & Víctor | Nuestro matrimonio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isabel & Víctor | 05.06.2027</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap">
+
 <style>
-* { box-sizing: border-box; }
+
+/* PALETA DE COLORES */
+
+:root {
+    --paper: #F5F1E7;
+    --blue: #849DB7;
+    --green: #9DAD94;
+    --yellow: #E7CB77;
+    --ink: #42576B;
+}
+
+* {
+    box-sizing: border-box;
+}
 
 body {
-  margin: 0;
-  background: #f7f5ef;
-  color: #405873;
-  font-family: Georgia, serif;
-  text-align: center;
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    text-align: center;
 }
 
-section {
-  padding: 60px 20px;
-}
-
-h1 {
-  font-size: clamp(48px, 10vw, 80px);
-  font-weight: normal;
-}
-
-h2 {
-  font-size: 32px;
-  font-weight: normal;
-}
-
-p {
-  line-height: 1.8;
+button, a {
+    font: inherit;
 }
 
 button {
-  background: #526d89;
-  color: white;
-  border: none;
-  padding: 16px 30px;
-  border-radius: 5px;
-  font-size: 16px;
-  cursor: pointer;
+    cursor: pointer;
+    border: 0;
+    background: var(--ink);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 3px;
 }
 
-#portada {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #dce5ee, #f7f5ef);
+button:disabled {
+    cursor: default;
+    opacity: .65;
 }
 
-.sobre {
-  width: 260px;
-  height: 175px;
-  background: #a5b8cd;
-  position: relative;
-  margin: 35px auto;
-  box-shadow: 0 15px 35px #40587333;
+h1, h2, p {
+    margin: 0 0 20px;
 }
 
-.solapa {
-  position: absolute;
-  inset: 0;
-  background: #bccbdc;
-  clip-path: polygon(0 0, 100% 0, 50% 70%);
-  transform-origin: top;
-  transition: transform 1s;
+h1, h2 {
+    font-weight: 400;
 }
 
-.sello {
-  position: absolute;
-  top: 45%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  background: #d9c7a4;
-  color: #6d5a3e;
-  display: grid;
-  place-items: center;
-  transition: opacity .4s;
+h1 {
+    font-family: 'Great Vibes', Georgia, cursive;
+    font-size: clamp(65px, 12vw, 110px);
+    line-height: 1.1;
 }
 
-.abierto .solapa {
-  transform: rotateX(180deg);
+h2 {
+    font-size: 42px;
 }
 
-.abierto .sello {
-  opacity: 0;
+.small {
+    font: 12px Arial, sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
 }
 
-#invitacion {
-  display: none;
-  animation: aparecer 2s ease;
+/* TEXTURA DE PAPEL ARTESANAL */
+
+.paper {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
 }
 
-@keyframes aparecer {
-  from { opacity: 0; }
-  to { opacity: 1; }
+section {
+    padding: 75px 22px;
+    position: relative;
 }
 
-.contador {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
+.inner {
+    max-width: 720px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
 }
 
-.tiempo {
-  border: 1px solid #a5b8cd;
-  padding: 15px;
-  min-width: 72px;
+/* DECORACIÓN FLORAL */
+
+.flower {
+    position: absolute;
+    width: clamp(115px, 28vw, 260px);
+    pointer-events: none;
+    z-index: 0;
 }
 
-.tiempo span {
-  display: block;
-  font-size: 32px;
+.top {
+    top: -15px;
+    right: -12px;
 }
 
-.azul {
-  background: #dce5ee;
+.bottom {
+    bottom: -15px;
+    left: -12px;
+    transform: rotate(180deg);
 }
+
+/* PANTALLA DE BIENVENIDA */
+
+#cover {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    transition: opacity .8s;
+    overflow: auto;
+}
+
+#cover.gone {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* SOBRE ANIMADO */
+
+.envelope {
+    width: min(310px, 78vw);
+    height: 205px;
+    background: #9DB1C5;
+    position: relative;
+    margin: 40px auto;
+    perspective: 900px;
+    box-shadow: 0 16px 35px #42576b30;
+}
+
+.envelope:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #B7C8D7;
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #849DB7;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 1s;
+}
+
+.seal {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #FFF9DF,
+        #C5B58B
+    );
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 6px #0003;
+    color: var(--ink);
+    font-style: italic;
+    transition: opacity .4s;
+}
+
+.opened .flap {
+    transform: rotateX(180deg);
+}
+
+.opened .seal {
+    opacity: 0;
+}
+
+main[hidden] {
+    display: none;
+}
+
+/* PORTADA PRINCIPAL */
+
+.hero {
+    padding: 95px 20px 70px;
+}
+
+.date {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.date strong {
+    font-size: 76px;
+    font-weight: 400;
+    color: var(--blue);
+}
+
+.line {
+    height: 65px;
+    width: 1px;
+    background: var(--green);
+    margin: 20px auto;
+}
+
+/* FOTOGRAFÍAS Y BORDES RASGADOS */
+
+.photo {
+    position: relative;
+    min-height: 340px;
+    background: #DCE4DC;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+}
+
+.photo.bw img {
+    filter: grayscale(1);
+}
+
+.photo:before,
+.photo:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background: var(--paper);
+    z-index: 2;
+    clip-path: polygon(
+        0 0, 100% 0,
+        100% 55%, 96% 75%,
+        90% 40%, 84% 85%,
+        78% 55%, 70% 90%,
+        62% 50%, 55% 80%,
+        48% 45%, 40% 85%,
+        32% 50%, 24% 80%,
+        16% 45%, 8% 85%,
+        0 60%
+    );
+}
+
+.photo:before {
+    top: 0;
+}
+
+.photo:after {
+    bottom: 0;
+    transform: rotate(180deg);
+}
+
+.placeholder {
+    padding: 25px;
+    color: var(--ink);
+    font-style: italic;
+}
+
+/* CUENTA REGRESIVA */
+
+.count {
+    display: flex;
+    justify-content: center;
+    gap: clamp(8px, 4vw, 35px);
+}
+
+.count b {
+    display: block;
+    font-size: clamp(32px, 7vw, 56px);
+    font-weight: 400;
+}
+
+.count span {
+    font-size: 15px;
+}
+
+/* SECCIONES VERDE SALVIA */
+
+.sage {
+    background: #E0E7DC;
+}
+
+.timeline {
+    border-left: 1px solid var(--green);
+    max-width: 340px;
+    margin: 30px auto;
+    text-align: left;
+    padding-left: 25px;
+}
+
+.timeline p {
+    margin: 8px 0 30px;
+}
+
+/* GALERÍA DE FOTOS */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.gallery .photo {
+    min-height: 240px;
+}
+
+.gallery .photo:last-child {
+    grid-column: 1/-1;
+}
+
+/* ANIMACIONES AL DESPLAZARSE */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .8s, transform .8s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* PIE DE PÁGINA */
 
 footer {
-  background: #405873;
-  color: white;
-  padding: 50px 20px;
+    padding: 55px 20px;
+    background: var(--ink);
+    color: var(--paper);
 }
+
+/* BOTÓN DE MÚSICA */
+
+#musicButton {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 5;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+}
+
+img[hidden],
+button[hidden] {
+    display: none !important;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 450px) {
+
+    .gallery .photo {
+        min-height: 180px;
+    }
+
+    .hero {
+        padding-top: 85px;
+    }
+
+    .date {
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *:before, *:after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<section id="portada">
-  <p>EL COMIENZO DE NUESTRO PARA SIEMPRE</p>
+<!-- ILUSTRACIONES FLORALES -->
 
-  <div class="sobre" id="sobre">
-    <div class="solapa"></div>
-    <div class="sello">I & V</div>
-  </div>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0"
+     height="0"
+     style="position:absolute">
 
-  <h2>Una invitación para ti</h2>
+<defs>
 
-  <button onclick="abrirInvitacion()">
-    Abrir invitación ♡
-  </button>
-</section>
+<g id="leaf">
 
-<main id="invitacion">
+    <path d="M0 0 Q-22 -20 0 -48 Q22 -20 0 0"
+          fill="#9DAD94"/>
 
-<section>
-  <p>❦</p>
-  <p>¡NOS CASAMOS!</p>
-  <h1>Isabel & Víctor</h1>
-  <p>05 · 06 · 2027</p>
-  <p>
-    Hay momentos en la vida que son más hermosos
-    cuando los compartimos con las personas que amamos.
-  </p>
-  <p>Queremos que seas parte del nuestro.</p>
-</section>
+    <path d="M0 0V-42"
+          stroke="#718773"
+          opacity=".6"/>
 
-<section class="azul">
-  <h2>Cada día más cerca</h2>
+</g>
 
-  <div class="contador">
-    <div class="tiempo">
-      <span id="dias">0</span>Días
+<g id="bloom">
+
+    <g fill="currentColor">
+
+        <ellipse cy="-16" rx="10" ry="20"/>
+
+        <ellipse cy="-16" rx="10" ry="20"
+                 transform="rotate(60)"/>
+
+        <ellipse cy="-16" rx="10" ry="20"
+                 transform="rotate(120)"/>
+
+        <ellipse cy="-16" rx="10" ry="20"
+                 transform="rotate(180)"/>
+
+        <ellipse cy="-16" rx="10" ry="20"
+                 transform="rotate(240)"/>
+
+        <ellipse cy="-16" rx="10" ry="20"
+                 transform="rotate(300)"/>
+
+    </g>
+
+    <circle r="9" fill="#B9A579"/>
+    <circle r="4" fill="#E7CB77"/>
+
+</g>
+
+<g id="bouquet">
+
+    <path d="M190 5Q100 55 40 160M190 5Q165 90 190 185"
+          stroke="#82947B"
+          stroke-width="2"
+          fill="none"/>
+
+    <g opacity=".85">
+
+        <use href="#leaf"
+             transform="translate(125 52) rotate(-65)"/>
+
+        <use href="#leaf"
+             transform="translate(95 90) rotate(-85)"/>
+
+        <use href="#leaf"
+             transform="translate(65 120) rotate(-55)"/>
+
+        <use href="#leaf"
+             transform="translate(170 95) rotate(150)"/>
+
+        <use href="#leaf"
+             transform="translate(180 135) rotate(135)"/>
+
+        <use href="#leaf"
+             transform="translate(140 45) rotate(20)"/>
+
+    </g>
+
+    <use href="#bloom"
+         color="#849DB7"
+         transform="translate(158 37) scale(1.15)"/>
+
+    <use href="#bloom"
+         color="#E7CB77"
+         transform="translate(105 65) scale(.63)"/>
+
+    <use href="#bloom"
+         color="#FFFDF5"
+         transform="translate(183 88) scale(.85)"/>
+
+    <use href="#bloom"
+         color="#B6C9DC"
+         transform="translate(77 108) scale(.75)"/>
+
+    <use href="#bloom"
+         color="#E7CB77"
+         transform="translate(180 145) scale(.42)"/>
+
+    <use href="#bloom"
+         color="#FFFDF5"
+         transform="translate(45 145) scale(.45)"/>
+
+</g>
+
+</defs>
+</svg>
+
+<!-- SOBRE DE BIENVENIDA -->
+
+<div id="cover" class="paper">
+
+    <svg class="flower top" viewBox="0 0 200 200">
+        <use href="#bouquet"/>
+    </svg>
+
+    <svg class="flower bottom" viewBox="0 0 200 200">
+        <use href="#bouquet"/>
+    </svg>
+
+    <div class="inner">
+
+        <p class="small">Una invitación para ti</p>
+
+        <div class="envelope" id="envelope">
+
+            <div class="flap"></div>
+
+            <div class="seal">
+                I &amp; V
+            </div>
+
+        </div>
+
+        <button id="open">
+            Abrir invitación ♡
+        </button>
+
+        <p style="margin-top:24px;font-size:17px">
+            5 de junio de 2027
+        </p>
+
     </div>
-    <div class="tiempo">
-      <span id="horas">0</span>Horas
+
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+
+<main id="main" hidden>
+
+<!-- PORTADA -->
+
+<section class="hero paper">
+
+    <svg class="flower top" viewBox="0 0 200 200">
+        <use href="#bouquet"/>
+    </svg>
+
+    <svg class="flower bottom" viewBox="0 0 200 200">
+        <use href="#bouquet"/>
+    </svg>
+
+    <div class="inner">
+
+        <p class="small">¡Nos casamos!</p>
+
+        <h1>
+            Isabel
+            <br>
+            <span style="color:var(--blue)">
+                &amp; Víctor
+            </span>
+        </h1>
+
+        <div class="line"></div>
+
+        <div class="date">
+
+            <span class="small">Sábado</span>
+
+            <strong>05</strong>
+
+            <span class="small">Junio</span>
+
+        </div>
+
+        <p class="small">2027</p>
+
     </div>
-    <div class="tiempo">
-      <span id="minutos">0</span>Min
-    </div>
-    <div class="tiempo">
-      <span id="segundos">0</span>Seg
-    </div>
-  </div>
+
 </section>
 
-<section>
-  <h2>Nuestra historia</h2>
-  <p>De todos los caminos posibles, qué suerte haber coincidido.</p>
-  <p>♡</p>
+<!-- FOTOGRAFÍA PRINCIPAL -->
+
+<div class="photo bw">
+
+    <span class="placeholder">
+        Aquí irá nuestra fotografía de portada
+    </span>
+
+    <img src="portada.jpg"
+         alt="Isabel y Víctor"
+         onerror="this.hidden=true">
+
+</div>
+
+<!-- CONTADOR -->
+
+<section class="paper">
+
+    <div class="inner reveal">
+
+        <p class="small">
+            El comienzo de nuestro para siempre
+        </p>
+
+        <h2>Cada día más cerca</h2>
+
+        <div class="count">
+
+            <div>
+                <b id="d">0</b>
+                <span>Días</span>
+            </div>
+
+            <div>
+                <b id="h">0</b>
+                <span>Horas</span>
+            </div>
+
+            <div>
+                <b id="m">0</b>
+                <span>Minutos</span>
+            </div>
+
+            <div>
+                <b id="s">0</b>
+                <span>Segundos</span>
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
-<section class="azul">
-  <h2>La celebración</h2>
-  <h3>Ceremonia religiosa</h3>
-  <p>Lugar y horario por confirmar.</p>
-  <h3>Recepción y fiesta</h3>
-  <p>Próximamente más información.</p>
+<!-- NUESTRA HISTORIA -->
+
+<section class="sage">
+
+    <div class="inner reveal">
+
+        <h2>Nuestra historia</h2>
+
+        <p>
+            De todos los caminos posibles,
+            qué suerte haber coincidido.
+        </p>
+
+        <p>
+            Queremos compartir contigo el comienzo
+            de una nueva etapa de nuestras vidas.
+        </p>
+
+    </div>
+
+    <div class="gallery reveal">
+
+        <div class="photo bw">
+
+            <span class="placeholder">
+                Nuestro recuerdo
+            </span>
+
+            <img src="foto1.jpg"
+                 alt="Nuestro recuerdo"
+                 onerror="this.hidden=true">
+
+        </div>
+
+        <div class="photo">
+
+            <span class="placeholder">
+                Una aventura juntos
+            </span>
+
+            <img src="foto2.jpg"
+                 alt="Una aventura juntos"
+                 onerror="this.hidden=true">
+
+        </div>
+
+        <div class="photo bw">
+
+            <span class="placeholder">
+                Nuestro para siempre
+            </span>
+
+            <img src="foto3.jpg"
+                 alt="Nuestro para siempre"
+                 onerror="this.hidden=true">
+
+        </div>
+
+    </div>
+
 </section>
 
-<section>
-  <h2>Confirma tu asistencia</h2>
-  <p>¡Nos encantaría compartir este día contigo!</p>
-  <button disabled>
-    Próximamente
-  </button>
+<!-- CEREMONIA Y CELEBRACIÓN -->
+
+<section class="paper">
+
+    <div class="inner reveal">
+
+        <p class="small">05 · 06 · 2027</p>
+
+        <h2>El gran día</h2>
+
+        <div class="timeline">
+
+            <strong>Ceremonia religiosa</strong>
+
+            <p>
+                Horario y lugar por confirmar.
+            </p>
+
+            <strong>Recepción y celebración</strong>
+
+            <p>
+                Próximamente más información.
+            </p>
+
+        </div>
+
+    </div>
+
 </section>
+
+<!-- LISTA DE REGALOS -->
+
+<section class="sage">
+
+    <div class="inner reveal">
+
+        <h2>Regalos</h2>
+
+        <p>
+            El mejor regalo será compartir
+            este día contigo.
+        </p>
+
+        <p>
+            Próximamente encontrarás aquí
+            nuestra lista de novios.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONFIRMACIÓN DE ASISTENCIA -->
+
+<section class="paper">
+
+    <svg class="flower top" viewBox="0 0 200 200">
+        <use href="#bouquet"/>
+    </svg>
+
+    <div class="inner reveal">
+
+        <h2>Confirma tu asistencia</h2>
+
+        <p>
+            Nos encantaría contar contigo.
+        </p>
+
+        <button disabled>
+            Confirmaciones próximamente
+        </button>
+
+        <p style="font-size:16px;margin-top:16px">
+            El formulario aún no está habilitado.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- DESPEDIDA -->
 
 <footer>
-  <p>Con mucho cariño</p>
-  <h2>Isabel & Víctor</h2>
-  <p>5 de junio de 2027</p>
+
+    <p>Con mucho cariño</p>
+
+    <h1 style="font-size:64px">
+        Isabel &amp; Víctor
+    </h1>
+
+    <p>05 · 06 · 2027</p>
+
 </footer>
 
 </main>
 
+<!-- MÚSICA DE FONDO -->
+
+<audio id="music" loop preload="none"></audio>
+
+<button id="musicButton"
+        hidden
+        aria-label="Pausar o reproducir música">
+    ♫
+</button>
+
 <script>
-function abrirInvitacion() {
-  document.getElementById("sobre").classList.add("abierto");
 
-  setTimeout(function() {
-    document.getElementById("portada").style.display = "none";
-    document.getElementById("invitacion").style.display = "block";
-    window.scrollTo(0, 0);
-  }, 1100);
+/* CONFIGURACIÓN DE MÚSICA */
+
+// Cambiar a 'musica.mp3' cuando subamos
+// una canción autorizada al repositorio.
+
+const musicFile = '';
+
+const audio = document.getElementById('music');
+
+const musicButton =
+    document.getElementById('musicButton');
+
+if (musicFile) {
+
+    audio.src = musicFile;
+
+    musicButton.onclick = () => {
+
+        if (audio.paused) {
+            audio.play().catch(() => {});
+        } else {
+            audio.pause();
+        }
+
+    };
+
 }
 
-const fecha = new Date("2027-06-05T00:00:00-04:00").getTime();
+/* APERTURA DEL SOBRE */
 
-function actualizarContador() {
-  const diferencia = Math.max(0, fecha - Date.now());
+const cover = document.getElementById('cover');
 
-  document.getElementById("dias").textContent =
-    Math.floor(diferencia / 86400000);
+const main = document.getElementById('main');
 
-  document.getElementById("horas").textContent =
-    Math.floor(diferencia / 3600000) % 24;
+document.getElementById('open').onclick = function() {
 
-  document.getElementById("minutos").textContent =
-    Math.floor(diferencia / 60000) % 60;
+    this.disabled = true;
 
-  document.getElementById("segundos").textContent =
-    Math.floor(diferencia / 1000) % 60;
+    document.getElementById('envelope')
+        .classList.add('opened');
+
+    if (musicFile) {
+
+        musicButton.hidden = false;
+
+        audio.play().catch(() => {});
+
+    }
+
+    setTimeout(() => {
+
+        main.hidden = false;
+
+        cover.classList.add('gone');
+
+        window.scrollTo(0, 0);
+
+        setTimeout(() => cover.remove(), 850);
+
+        document.querySelectorAll('.reveal')
+            .forEach(e => {
+
+                if (observer) {
+                    observer.observe(e);
+                } else {
+                    e.classList.add('visible');
+                }
+
+            });
+
+    }, 950);
+
+};
+
+/* ANIMACIONES AL BAJAR POR LA PÁGINA */
+
+const observer =
+    'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+
+        entries.forEach(e => {
+
+            if (e.isIntersecting) {
+
+                e.target.classList.add('visible');
+
+                observer.unobserve(e.target);
+
+            }
+
+        });
+
+    }, { threshold: .1 })
+    : null;
+
+/* FECHA DEL MATRIMONIO */
+
+const target = new Date(
+    '2027-06-05T00:00:00-04:00'
+).getTime();
+
+/* CUENTA REGRESIVA EN TIEMPO REAL */
+
+function tick() {
+
+    let t = Math.max(
+        0,
+        Math.floor((target - Date.now()) / 1000)
+    );
+
+    const valores = [
+
+        ['d', Math.floor(t / 86400)],
+
+        ['h', Math.floor(t / 3600) % 24],
+
+        ['m', Math.floor(t / 60) % 60],
+
+        ['s', t % 60]
+
+    ];
+
+    for (const [id, v] of valores) {
+
+        document.getElementById(id).textContent =
+            String(v).padStart(2, '0');
+
+    }
+
 }
 
-actualizarContador();
-setInterval(actualizarContador, 1000);
+tick();
+
+setInterval(tick, 1000);
+
 </script>
 
 </body>
