@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isabel & Víctor | Nuestro matrimonio</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f7f5ef;
+  color: #405873;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+section {
+  padding: 60px 20px;
+}
+
+h1 {
+  font-size: clamp(48px, 10vw, 80px);
+  font-weight: normal;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: normal;
+}
+
+p {
+  line-height: 1.8;
+}
+
+button {
+  background: #526d89;
+  color: white;
+  border: none;
+  padding: 16px 30px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#portada {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #dce5ee, #f7f5ef);
+}
+
+.sobre {
+  width: 260px;
+  height: 175px;
+  background: #a5b8cd;
+  position: relative;
+  margin: 35px auto;
+  box-shadow: 0 15px 35px #40587333;
+}
+
+.solapa {
+  position: absolute;
+  inset: 0;
+  background: #bccbdc;
+  clip-path: polygon(0 0, 100% 0, 50% 70%);
+  transform-origin: top;
+  transition: transform 1s;
+}
+
+.sello {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #d9c7a4;
+  color: #6d5a3e;
+  display: grid;
+  place-items: center;
+  transition: opacity .4s;
+}
+
+.abierto .solapa {
+  transform: rotateX(180deg);
+}
+
+.abierto .sello {
+  opacity: 0;
+}
+
+#invitacion {
+  display: none;
+  animation: aparecer 2s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.contador {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tiempo {
+  border: 1px solid #a5b8cd;
+  padding: 15px;
+  min-width: 72px;
+}
+
+.tiempo span {
+  display: block;
+  font-size: 32px;
+}
+
+.azul {
+  background: #dce5ee;
+}
+
+footer {
+  background: #405873;
+  color: white;
+  padding: 50px 20px;
+}
+</style>
+</head>
+
+<body>
+
+<section id="portada">
+  <p>EL COMIENZO DE NUESTRO PARA SIEMPRE</p>
+
+  <div class="sobre" id="sobre">
+    <div class="solapa"></div>
+    <div class="sello">I & V</div>
+  </div>
+
+  <h2>Una invitación para ti</h2>
+
+  <button onclick="abrirInvitacion()">
+    Abrir invitación ♡
+  </button>
+</section>
+
+<main id="invitacion">
+
+<section>
+  <p>❦</p>
+  <p>¡NOS CASAMOS!</p>
+  <h1>Isabel & Víctor</h1>
+  <p>05 · 06 · 2027</p>
+  <p>
+    Hay momentos en la vida que son más hermosos
+    cuando los compartimos con las personas que amamos.
+  </p>
+  <p>Queremos que seas parte del nuestro.</p>
+</section>
+
+<section class="azul">
+  <h2>Cada día más cerca</h2>
+
+  <div class="contador">
+    <div class="tiempo">
+      <span id="dias">0</span>Días
+    </div>
+    <div class="tiempo">
+      <span id="horas">0</span>Horas
+    </div>
+    <div class="tiempo">
+      <span id="minutos">0</span>Min
+    </div>
+    <div class="tiempo">
+      <span id="segundos">0</span>Seg
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Nuestra historia</h2>
+  <p>De todos los caminos posibles, qué suerte haber coincidido.</p>
+  <p>♡</p>
+</section>
+
+<section class="azul">
+  <h2>La celebración</h2>
+  <h3>Ceremonia religiosa</h3>
+  <p>Lugar y horario por confirmar.</p>
+  <h3>Recepción y fiesta</h3>
+  <p>Próximamente más información.</p>
+</section>
+
+<section>
+  <h2>Confirma tu asistencia</h2>
+  <p>¡Nos encantaría compartir este día contigo!</p>
+  <button disabled>
+    Próximamente
+  </button>
+</section>
+
+<footer>
+  <p>Con mucho cariño</p>
+  <h2>Isabel & Víctor</h2>
+  <p>5 de junio de 2027</p>
+</footer>
+
+</main>
+
+<script>
+function abrirInvitacion() {
+  document.getElementById("sobre").classList.add("abierto");
+
+  setTimeout(function() {
+    document.getElementById("portada").style.display = "none";
+    document.getElementById("invitacion").style.display = "block";
+    window.scrollTo(0, 0);
+  }, 1100);
+}
+
+const fecha = new Date("2027-06-05T00:00:00-04:00").getTime();
+
+function actualizarContador() {
+  const diferencia = Math.max(0, fecha - Date.now());
+
+  document.getElementById("dias").textContent =
+    Math.floor(diferencia / 86400000);
+
+  document.getElementById("horas").textContent =
+    Math.floor(diferencia / 3600000) % 24;
+
+  document.getElementById("minutos").textContent =
+    Math.floor(diferencia / 60000) % 60;
+
+  document.getElementById("segundos").textContent =
+    Math.floor(diferencia / 1000) % 60;
+}
+
+actualizarContador();
+setInterval(actualizarContador, 1000);
+</script>
+
+</body>
+</html>
