@@ -1,9 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>Isabel & Víctor | 05.06.2027</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap">
@@ -75,7 +78,7 @@ h2 {
     text-transform: uppercase;
 }
 
-/* TEXTURA DE PAPEL ARTESANAL */
+/* PAPEL ARTESANAL */
 
 .paper {
     position: relative;
@@ -96,7 +99,7 @@ section {
     z-index: 1;
 }
 
-/* DECORACIÓN FLORAL */
+/* FLORES */
 
 .flower {
     position: absolute;
@@ -133,60 +136,91 @@ section {
     pointer-events: none;
 }
 
-/* SOBRE ANIMADO */
+#cover .inner {
+    padding: 30px 12px;
+}
+
+#cover .small {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+#cover .welcome-names {
+    font-size: clamp(42px, 9vw, 65px);
+    margin: 0;
+}
+
+#cover .hint {
+    font-size: 22px;
+    font-style: italic;
+    margin: 0 0 8px;
+}
+
+#cover .welcome-date {
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin: 12px 0 0;
+}
+
+/* SOBRE VERDE SALVIA */
 
 .envelope {
-    width: min(310px, 78vw);
-    height: 205px;
-    background: #9DB1C5;
-    position: relative;
-    margin: 40px auto;
-    perspective: 900px;
-    box-shadow: 0 16px 35px #42576b30;
-}
-
-.envelope:before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: #B7C8D7;
-    clip-path: polygon(
-        0 0,
-        50% 55%,
-        100% 0,
-        100% 100%,
-        0 100%
+    width: min(330px, 78vw);
+    aspect-ratio: 1.56;
+    background: linear-gradient(
+        135deg,
+        #B8C6AE,
+        #8FA488
     );
+    position: relative;
+    margin: 30px auto 22px;
+    perspective: 900px;
+    border-radius: 3px;
+    box-shadow: 2px 15px 28px #42574435;
 }
 
-.flap {
+.envelope .folds,
+.envelope .flap {
     position: absolute;
     inset: 0;
-    background: #849DB7;
-    clip-path: polygon(0 0, 100% 0, 50% 65%);
-    transform-origin: top;
-    transition: transform 1s;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
 }
 
-.seal {
+.envelope .flap {
+    transform-origin: top;
+    backface-visibility: visible;
+    transition: transform 1s;
+    filter: drop-shadow(0 2px 2px #42574444);
+}
+
+/* SELLO DE LACRE DEFINITIVO */
+
+.envelope .seal {
     position: absolute;
-    top: 47%;
+    top: 60%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle at 35% 30%,
-        #FFF9DF,
-        #C5B58B
-    );
-    display: grid;
-    place-items: center;
-    box-shadow: 0 3px 6px #0003;
-    color: var(--ink);
-    font-style: italic;
+    width: 76px;
+    height: 76px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    z-index: 3;
+    cursor: pointer;
+    filter: drop-shadow(1px 3px 2px #0004);
     transition: opacity .4s;
+}
+
+.seal img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 .opened .flap {
@@ -195,6 +229,7 @@ section {
 
 .opened .seal {
     opacity: 0;
+    pointer-events: none;
 }
 
 main[hidden] {
@@ -227,7 +262,7 @@ main[hidden] {
     margin: 20px auto;
 }
 
-/* FOTOGRAFÍAS Y BORDES RASGADOS */
+/* FOTOGRAFÍAS */
 
 .photo {
     position: relative;
@@ -249,6 +284,8 @@ main[hidden] {
 .photo.bw img {
     filter: grayscale(1);
 }
+
+/* BORDES DE PAPEL RASGADO */
 
 .photo:before,
 .photo:after {
@@ -323,7 +360,7 @@ main[hidden] {
     margin: 8px 0 30px;
 }
 
-/* GALERÍA DE FOTOS */
+/* GALERÍA */
 
 .gallery {
     display: grid;
@@ -341,7 +378,7 @@ main[hidden] {
     grid-column: 1/-1;
 }
 
-/* ANIMACIONES AL DESPLAZARSE */
+/* ANIMACIONES */
 
 .reveal {
     opacity: 0;
@@ -362,7 +399,7 @@ footer {
     color: var(--paper);
 }
 
-/* BOTÓN DE MÚSICA */
+/* MÚSICA */
 
 #musicButton {
     position: fixed;
@@ -411,11 +448,12 @@ button[hidden] {
 }
 
 </style>
+
 </head>
 
 <body>
 
-<!-- ILUSTRACIONES FLORALES -->
+<!-- DECORACIÓN FLORAL ORIGINAL -->
 
 <svg xmlns="http://www.w3.org/2000/svg"
      width="0"
@@ -459,6 +497,7 @@ button[hidden] {
     </g>
 
     <circle r="9" fill="#B9A579"/>
+
     <circle r="4" fill="#E7CB77"/>
 
 </g>
@@ -519,9 +558,10 @@ button[hidden] {
 </g>
 
 </defs>
+
 </svg>
 
-<!-- SOBRE DE BIENVENIDA -->
+<!-- PANTALLA DE BIENVENIDA -->
 
 <div id="cover" class="paper">
 
@@ -535,31 +575,130 @@ button[hidden] {
 
     <div class="inner">
 
-        <p class="small">Una invitación para ti</p>
+        <p class="small">
+            Una invitación para ti
+        </p>
+
+        <h1 class="welcome-names">
+            Isabel &amp; Víctor
+        </h1>
+
+        <!-- SOBRE VERDE SALVIA -->
 
         <div class="envelope" id="envelope">
 
-            <div class="flap"></div>
+            <svg class="folds"
+                 viewBox="0 0 320 205"
+                 preserveAspectRatio="none"
+                 aria-hidden="true">
 
-            <div class="seal">
-                I &amp; V
-            </div>
+                <defs>
+
+                    <linearGradient id="sageFold"
+                                    x1="0" y1="0"
+                                    x2="1" y2="1">
+
+                        <stop stop-color="#BD CBB4"
+                              style="stop-color:#BDCBB4"/>
+
+                        <stop offset="1"
+                              stop-color="#8FA488"/>
+
+                    </linearGradient>
+
+                </defs>
+
+                <path d="M0 0L160 120L320 0V205H0Z"
+                      fill="#A1B299"/>
+
+                <path d="M0 205L160 75L320 205Z"
+                      fill="url(#sageFold)"
+                      stroke="#C4D0BC"
+                      stroke-width=".8"/>
+
+            </svg>
+
+            <!-- SOLAPA DEL SOBRE -->
+
+            <svg class="flap"
+                 viewBox="0 0 320 205"
+                 preserveAspectRatio="none"
+                 aria-hidden="true">
+
+                <defs>
+
+                    <linearGradient id="sageFlap"
+                                    x1="0" y1="0"
+                                    x2=".3" y2="1">
+
+                        <stop stop-color="#C0CDB7"/>
+
+                        <stop offset="1"
+                              stop-color="#98AB90"/>
+
+                    </linearGradient>
+
+                    <filter id="paperGrain">
+
+                        <feTurbulence
+                            type="fractalNoise"
+                            baseFrequency=".8"
+                            numOctaves="3"
+                            stitchTiles="stitch"/>
+
+                    </filter>
+
+                    <clipPath id="flapClip">
+
+                        <path d="M0 0H320L174 120Q160 132 146 120Z"/>
+
+                    </clipPath>
+
+                </defs>
+
+                <path d="M0 0H320L174 120Q160 132 146 120Z"
+                      fill="url(#sageFlap)"
+                      stroke="#C6D1BE"
+                      stroke-width=".8"/>
+
+                <rect width="320"
+                      height="205"
+                      filter="url(#paperGrain)"
+                      opacity=".07"
+                      clip-path="url(#flapClip)"/>
+
+            </svg>
+
+            <!-- NUESTRO SELLO DEFINITIVO -->
+
+            <button id="open"
+                    class="seal"
+                    aria-label="Abrir nuestra invitación">
+
+                <img src="sello.png"
+                     alt="Sello de Isabel y Víctor">
+
+            </button>
 
         </div>
 
-        <button id="open">
-            Abrir invitación ♡
-        </button>
+        <p class="hint">
+            Toca el sello para abrir nuestra invitación
+        </p>
 
-        <p style="margin-top:24px;font-size:17px">
-            5 de junio de 2027
+        <div aria-hidden="true">
+            ♡
+        </div>
+
+        <p class="welcome-date">
+            05 · 06 · 2027
         </p>
 
     </div>
 
 </div>
 
-<!-- CONTENIDO PRINCIPAL -->
+<!-- INVITACIÓN PRINCIPAL -->
 
 <main id="main" hidden>
 
@@ -577,7 +716,9 @@ button[hidden] {
 
     <div class="inner">
 
-        <p class="small">¡Nos casamos!</p>
+        <p class="small">
+            ¡Nos casamos!
+        </p>
 
         <h1>
             Isabel
@@ -591,15 +732,21 @@ button[hidden] {
 
         <div class="date">
 
-            <span class="small">Sábado</span>
+            <span class="small">
+                Sábado
+            </span>
 
             <strong>05</strong>
 
-            <span class="small">Junio</span>
+            <span class="small">
+                Junio
+            </span>
 
         </div>
 
-        <p class="small">2027</p>
+        <p class="small">
+            2027
+        </p>
 
     </div>
 
@@ -619,7 +766,7 @@ button[hidden] {
 
 </div>
 
-<!-- CONTADOR -->
+<!-- CUENTA REGRESIVA -->
 
 <section class="paper">
 
@@ -629,7 +776,9 @@ button[hidden] {
             El comienzo de nuestro para siempre
         </p>
 
-        <h2>Cada día más cerca</h2>
+        <h2>
+            Cada día más cerca
+        </h2>
 
         <div class="count">
 
@@ -665,7 +814,9 @@ button[hidden] {
 
     <div class="inner reveal">
 
-        <h2>Nuestra historia</h2>
+        <h2>
+            Nuestra historia
+        </h2>
 
         <p>
             De todos los caminos posibles,
@@ -727,19 +878,27 @@ button[hidden] {
 
     <div class="inner reveal">
 
-        <p class="small">05 · 06 · 2027</p>
+        <p class="small">
+            05 · 06 · 2027
+        </p>
 
-        <h2>El gran día</h2>
+        <h2>
+            El gran día
+        </h2>
 
         <div class="timeline">
 
-            <strong>Ceremonia religiosa</strong>
+            <strong>
+                Ceremonia religiosa
+            </strong>
 
             <p>
                 Horario y lugar por confirmar.
             </p>
 
-            <strong>Recepción y celebración</strong>
+            <strong>
+                Recepción y celebración
+            </strong>
 
             <p>
                 Próximamente más información.
@@ -751,13 +910,15 @@ button[hidden] {
 
 </section>
 
-<!-- LISTA DE REGALOS -->
+<!-- REGALOS -->
 
 <section class="sage">
 
     <div class="inner reveal">
 
-        <h2>Regalos</h2>
+        <h2>
+            Regalos
+        </h2>
 
         <p>
             El mejor regalo será compartir
@@ -783,7 +944,9 @@ button[hidden] {
 
     <div class="inner reveal">
 
-        <h2>Confirma tu asistencia</h2>
+        <h2>
+            Confirma tu asistencia
+        </h2>
 
         <p>
             Nos encantaría contar contigo.
@@ -805,13 +968,17 @@ button[hidden] {
 
 <footer>
 
-    <p>Con mucho cariño</p>
+    <p>
+        Con mucho cariño
+    </p>
 
     <h1 style="font-size:64px">
         Isabel &amp; Víctor
     </h1>
 
-    <p>05 · 06 · 2027</p>
+    <p>
+        05 · 06 · 2027
+    </p>
 
 </footer>
 
@@ -819,7 +986,10 @@ button[hidden] {
 
 <!-- MÚSICA DE FONDO -->
 
-<audio id="music" loop preload="none"></audio>
+<audio id="music"
+       loop
+       preload="none">
+</audio>
 
 <button id="musicButton"
         hidden
@@ -831,12 +1001,13 @@ button[hidden] {
 
 /* CONFIGURACIÓN DE MÚSICA */
 
-// Cambiar a 'musica.mp3' cuando subamos
-// una canción autorizada al repositorio.
+// Cambiar a 'musica.mp3' cuando
+// incorporemos nuestra canción autorizada.
 
 const musicFile = '';
 
-const audio = document.getElementById('music');
+const audio =
+    document.getElementById('music');
 
 const musicButton =
     document.getElementById('musicButton');
@@ -848,9 +1019,13 @@ if (musicFile) {
     musicButton.onclick = () => {
 
         if (audio.paused) {
+
             audio.play().catch(() => {});
+
         } else {
+
             audio.pause();
+
         }
 
     };
@@ -859,9 +1034,11 @@ if (musicFile) {
 
 /* APERTURA DEL SOBRE */
 
-const cover = document.getElementById('cover');
+const cover =
+    document.getElementById('cover');
 
-const main = document.getElementById('main');
+const main =
+    document.getElementById('main');
 
 document.getElementById('open').onclick = function() {
 
@@ -892,9 +1069,13 @@ document.getElementById('open').onclick = function() {
             .forEach(e => {
 
                 if (observer) {
+
                     observer.observe(e);
+
                 } else {
+
                     e.classList.add('visible');
+
                 }
 
             });
@@ -903,7 +1084,7 @@ document.getElementById('open').onclick = function() {
 
 };
 
-/* ANIMACIONES AL BAJAR POR LA PÁGINA */
+/* ANIMACIONES AL DESPLAZARSE */
 
 const observer =
     'IntersectionObserver' in window
@@ -930,7 +1111,7 @@ const target = new Date(
     '2027-06-05T00:00:00-04:00'
 ).getTime();
 
-/* CUENTA REGRESIVA EN TIEMPO REAL */
+/* CONTADOR EN TIEMPO REAL */
 
 function tick() {
 
