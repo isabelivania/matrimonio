@@ -1,459 +1,447 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>Isabel & Víctor | 05.06.2027</title>
+<title>Isabel &amp; Víctor | 05.06.2027</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap">
 
 <style>
 
-/* PALETA DE COLORES */
-
 :root {
-    --paper: #F5F1E7;
-    --blue: #849DB7;
-    --green: #9DAD94;
-    --yellow: #E7CB77;
-    --ink: #42576B;
+    --paper:#F5F1E7;
+    --blue:#849DB7;
+    --green:#9DAD94;
+    --yellow:#E7CB77;
+    --ink:#42576B;
 }
 
 * {
-    box-sizing: border-box;
+    box-sizing:border-box;
 }
 
 body {
-    margin: 0;
-    color: var(--ink);
-    background: var(--paper);
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 22px;
-    text-align: center;
+    margin:0;
+    color:var(--ink);
+    background:var(--paper);
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:22px;
+    text-align:center;
 }
 
-button, a {
-    font: inherit;
+button,a {
+    font:inherit;
 }
 
 button {
-    cursor: pointer;
-    border: 0;
-    background: var(--ink);
-    color: white;
-    padding: 12px 25px;
-    border-radius: 3px;
+    cursor:pointer;
+    border:0;
+    background:var(--ink);
+    color:white;
+    padding:12px 25px;
+    border-radius:3px;
 }
 
 button:disabled {
-    cursor: default;
-    opacity: .65;
+    cursor:default;
+    opacity:.65;
 }
 
-h1, h2, p {
-    margin: 0 0 20px;
+h1,h2,p {
+    margin:0 0 20px;
 }
 
-h1, h2 {
-    font-weight: 400;
+h1,h2 {
+    font-weight:400;
 }
 
 h1 {
-    font-family: 'Great Vibes', Georgia, cursive;
-    font-size: clamp(65px, 12vw, 110px);
-    line-height: 1.1;
+    font-family:'Great Vibes',Georgia,cursive;
+    font-size:clamp(65px,12vw,110px);
+    line-height:1.1;
 }
 
 h2 {
-    font-size: 42px;
+    font-size:42px;
 }
 
 .small {
-    font: 12px Arial, sans-serif;
-    letter-spacing: 3px;
-    text-transform: uppercase;
+    font:12px Arial,sans-serif;
+    letter-spacing:3px;
+    text-transform:uppercase;
 }
 
-/* PAPEL ARTESANAL */
+/* TEXTURA DEL PAPEL */
 
 .paper {
-    position: relative;
-    overflow: hidden;
-    background-color: var(--paper);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+    position:relative;
+    overflow:hidden;
+    background-color:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
 }
 
 section {
-    padding: 75px 22px;
-    position: relative;
+    padding:75px 22px;
+    position:relative;
 }
 
 .inner {
-    max-width: 720px;
-    margin: auto;
-    position: relative;
-    z-index: 1;
+    max-width:720px;
+    margin:auto;
+    position:relative;
+    z-index:1;
 }
 
 /* FLORES */
 
 .flower {
-    position: absolute;
-    width: clamp(115px, 28vw, 260px);
-    pointer-events: none;
-    z-index: 0;
+    position:absolute;
+    width:clamp(115px,28vw,260px);
+    pointer-events:none;
+    z-index:0;
 }
 
 .top {
-    top: -15px;
-    right: -12px;
+    top:-15px;
+    right:-12px;
 }
 
 .bottom {
-    bottom: -15px;
-    left: -12px;
-    transform: rotate(180deg);
+    bottom:-15px;
+    left:-12px;
+    transform:rotate(180deg);
 }
 
-/* PANTALLA DE BIENVENIDA */
+/* PORTADA */
 
 #cover {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    display: grid;
-    place-items: center;
-    transition: opacity .8s;
-    overflow: auto;
+    position:fixed;
+    inset:0;
+    z-index:10;
+    display:grid;
+    place-items:center;
+    transition:opacity .8s;
+    overflow:auto;
 }
 
 #cover.gone {
-    opacity: 0;
-    pointer-events: none;
+    opacity:0;
+    pointer-events:none;
 }
 
 #cover .inner {
-    padding: 30px 12px;
+    padding:30px 12px;
 }
 
 #cover .small {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 14px;
-    letter-spacing: 3px;
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:14px;
+    letter-spacing:3px;
 }
 
 #cover .welcome-names {
-    font-size: clamp(42px, 9vw, 65px);
-    margin: 0;
+    font-size:clamp(42px,9vw,65px);
+    margin:0;
 }
 
 #cover .hint {
-    font-size: 22px;
-    font-style: italic;
-    margin: 0 0 8px;
+    font-size:22px;
+    font-style:italic;
+    margin:0 0 8px;
 }
 
 #cover .welcome-date {
-    font-size: 15px;
-    letter-spacing: 3px;
-    margin: 12px 0 0;
+    font-size:15px;
+    letter-spacing:3px;
+    margin:12px 0 0;
 }
 
 /* SOBRE VERDE SALVIA */
 
 .envelope {
-    width: min(330px, 78vw);
-    aspect-ratio: 1.56;
-    background: linear-gradient(
-        135deg,
-        #B8C6AE,
-        #8FA488
-    );
-    position: relative;
-    margin: 30px auto 22px;
-    perspective: 900px;
-    border-radius: 3px;
-    box-shadow: 2px 15px 28px #42574435;
+    width:min(330px,78vw);
+    aspect-ratio:1.56;
+    background:linear-gradient(135deg,#B8C6AE,#8FA488);
+    position:relative;
+    margin:30px auto 22px;
+    perspective:900px;
+    border-radius:3px;
+    box-shadow:2px 15px 28px #42574435;
 }
 
 .envelope .folds,
 .envelope .flap {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow:visible;
 }
 
 .envelope .flap {
-    transform-origin: top;
-    backface-visibility: visible;
-    transition: transform 1s;
-    filter: drop-shadow(0 2px 2px #42574444);
+    transform-origin:top;
+    backface-visibility:visible;
+    transition:transform 1s;
+    filter:drop-shadow(0 2px 2px #42574444);
 }
 
-/* SELLO DE LACRE */
-
 .envelope .seal {
-    position: absolute;
-    top: 60%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 76px;
-    height: 76px;
-    padding: 0;
-    border: 0;
-    background: none;
-    box-shadow: none;
-    border-radius: 0;
-    z-index: 3;
-    cursor: pointer;
-    filter: drop-shadow(1px 3px 2px #0004);
-    transition: opacity .4s;
+    position:absolute;
+    top:60%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:76px;
+    height:76px;
+    padding:0;
+    border:0;
+    background:none;
+    box-shadow:none;
+    border-radius:0;
+    z-index:3;
+    cursor:pointer;
+    filter:drop-shadow(1px 3px 2px #0004);
+    transition:opacity .4s;
 }
 
 .seal img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
 }
 
 .opened .flap {
-    transform: rotateX(180deg);
+    transform:rotateX(180deg);
 }
 
 .opened .seal {
-    opacity: 0;
-    pointer-events: none;
+    opacity:0;
+    pointer-events:none;
 }
 
-main[hidden] {
-    display: none;
+[hidden] {
+    display:none!important;
 }
 
-/* PORTADA PRINCIPAL */
+/* INVITACIÓN PRINCIPAL */
 
 .hero {
-    padding: 95px 20px 70px;
+    padding:95px 20px 70px;
 }
 
 .date {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
 }
 
 .date strong {
-    font-size: 76px;
-    font-weight: 400;
-    color: var(--blue);
+    font-size:76px;
+    font-weight:400;
+    color:var(--blue);
 }
 
 .line {
-    height: 65px;
-    width: 1px;
-    background: var(--green);
-    margin: 20px auto;
+    height:65px;
+    width:1px;
+    background:var(--green);
+    margin:20px auto;
 }
 
 /* FOTOGRAFÍAS */
 
 .photo {
-    position: relative;
-    min-height: 340px;
-    background: #DCE4DC;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
+    position:relative;
+    min-height:340px;
+    background:#DCE4DC;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
 }
 
 .photo img {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    inset: 0;
-    object-fit: cover;
+    width:100%;
+    height:100%;
+    position:absolute;
+    inset:0;
+    object-fit:cover;
 }
 
 .photo.bw img {
-    filter: grayscale(1);
+    filter:grayscale(1);
 }
-
-/* BORDES DE PAPEL RASGADO */
 
 .photo:before,
 .photo:after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 22px;
-    background: var(--paper);
-    z-index: 2;
-    clip-path: polygon(
-        0 0, 100% 0,
-        100% 55%, 96% 75%,
-        90% 40%, 84% 85%,
-        78% 55%, 70% 90%,
-        62% 50%, 55% 80%,
-        48% 45%, 40% 85%,
-        32% 50%, 24% 80%,
-        16% 45%, 8% 85%,
-        0 60%
+    content:'';
+    position:absolute;
+    left:0;
+    right:0;
+    height:22px;
+    background:var(--paper);
+    z-index:2;
+    clip-path:polygon(
+        0 0,100% 0,100% 55%,
+        96% 75%,90% 40%,84% 85%,
+        78% 55%,70% 90%,62% 50%,
+        55% 80%,48% 45%,40% 85%,
+        32% 50%,24% 80%,16% 45%,
+        8% 85%,0 60%
     );
 }
 
 .photo:before {
-    top: 0;
+    top:0;
 }
 
 .photo:after {
-    bottom: 0;
-    transform: rotate(180deg);
+    bottom:0;
+    transform:rotate(180deg);
 }
 
 .placeholder {
-    padding: 25px;
-    color: var(--ink);
-    font-style: italic;
+    padding:25px;
+    color:var(--ink);
+    font-style:italic;
 }
 
 /* CUENTA REGRESIVA */
 
 .count {
-    display: flex;
-    justify-content: center;
-    gap: clamp(8px, 4vw, 35px);
+    display:flex;
+    justify-content:center;
+    gap:clamp(8px,4vw,35px);
 }
 
 .count b {
-    display: block;
-    font-size: clamp(32px, 7vw, 56px);
-    font-weight: 400;
+    display:block;
+    font-size:clamp(32px,7vw,56px);
+    font-weight:400;
 }
 
 .count span {
-    font-size: 15px;
+    font-size:15px;
 }
 
-/* SECCIONES VERDE SALVIA */
-
 .sage {
-    background: #E0E7DC;
+    background:#E0E7DC;
 }
 
 .timeline {
-    border-left: 1px solid var(--green);
-    max-width: 340px;
-    margin: 30px auto;
-    text-align: left;
-    padding-left: 25px;
+    border-left:1px solid var(--green);
+    max-width:340px;
+    margin:30px auto;
+    text-align:left;
+    padding-left:25px;
 }
 
 .timeline p {
-    margin: 8px 0 30px;
+    margin:8px 0 30px;
 }
 
 /* GALERÍA */
 
 .gallery {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    max-width: 800px;
-    margin: auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    max-width:800px;
+    margin:auto;
 }
 
 .gallery .photo {
-    min-height: 240px;
+    min-height:240px;
 }
 
 .gallery .photo:last-child {
-    grid-column: 1/-1;
+    grid-column:1/-1;
 }
 
 /* ANIMACIONES */
 
 .reveal {
-    opacity: 0;
-    transform: translateY(22px);
-    transition: opacity .8s, transform .8s;
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .8s,transform .8s;
 }
 
 .reveal.visible {
-    opacity: 1;
-    transform: none;
+    opacity:1;
+    transform:none;
 }
-
-/* PIE DE PÁGINA */
 
 footer {
-    padding: 55px 20px;
-    background: var(--ink);
-    color: var(--paper);
+    padding:55px 20px;
+    background:var(--ink);
+    color:var(--paper);
 }
 
-/* MÚSICA */
+/* NUESTRA CANCIÓN */
 
-#musicButton {
-    position: fixed;
-    bottom: 18px;
-    right: 18px;
-    z-index: 5;
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    padding: 0;
+.song {
+    padding:30px 20px 45px;
 }
 
-img[hidden],
-button[hidden] {
-    display: none !important;
+.song h2 {
+    font-family:'Great Vibes',cursive;
+    font-size:46px;
+}
+
+.song iframe {
+    display:block;
+    width:100%;
+    max-width:420px;
+    height:240px;
+    margin:0 auto 15px;
+    border:0;
+    border-radius:8px;
+}
+
+.song a {
+    color:var(--ink);
+    font-size:16px;
 }
 
 /* ADAPTACIÓN A CELULARES */
 
-@media (max-width: 450px) {
+@media(max-width:450px) {
 
     .gallery .photo {
-        min-height: 180px;
+        min-height:180px;
     }
 
     .hero {
-        padding-top: 85px;
+        padding-top:85px;
     }
 
     .date {
-        gap: 12px;
+        gap:12px;
     }
-
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion:reduce) {
 
-    *, *:before, *:after {
-        transition: none !important;
-        animation: none !important;
+    *,*:before,*:after {
+        transition:none!important;
+        animation:none!important;
     }
 
     .reveal {
-        opacity: 1;
-        transform: none;
+        opacity:1;
+        transform:none;
     }
-
 }
 
 </style>
-
 </head>
 
 <body>
 
-<!-- DECORACIÓN FLORAL -->
+<!-- ILUSTRACIONES FLORALES -->
 
 <svg xmlns="http://www.w3.org/2000/svg"
      width="0"
@@ -463,41 +451,30 @@ button[hidden] {
 <defs>
 
 <g id="leaf">
-
     <path d="M0 0 Q-22 -20 0 -48 Q22 -20 0 0"
           fill="#9DAD94"/>
-
     <path d="M0 0V-42"
           stroke="#718773"
           opacity=".6"/>
-
 </g>
 
 <g id="bloom">
 
     <g fill="currentColor">
-
         <ellipse cy="-16" rx="10" ry="20"/>
-
         <ellipse cy="-16" rx="10" ry="20"
                  transform="rotate(60)"/>
-
         <ellipse cy="-16" rx="10" ry="20"
                  transform="rotate(120)"/>
-
         <ellipse cy="-16" rx="10" ry="20"
                  transform="rotate(180)"/>
-
         <ellipse cy="-16" rx="10" ry="20"
                  transform="rotate(240)"/>
-
         <ellipse cy="-16" rx="10" ry="20"
                  transform="rotate(300)"/>
-
     </g>
 
     <circle r="9" fill="#B9A579"/>
-
     <circle r="4" fill="#E7CB77"/>
 
 </g>
@@ -558,10 +535,9 @@ button[hidden] {
 </g>
 
 </defs>
-
 </svg>
 
-<!-- PANTALLA DE BIENVENIDA -->
+<!-- PORTADA CON SOBRE -->
 
 <div id="cover" class="paper">
 
@@ -575,15 +551,11 @@ button[hidden] {
 
     <div class="inner">
 
-        <p class="small">
-            Una invitación para ti
-        </p>
+        <p class="small">Una invitación para ti</p>
 
         <h1 class="welcome-names">
             Isabel &amp; Víctor
         </h1>
-
-        <!-- SOBRE VERDE SALVIA -->
 
         <div class="envelope" id="envelope">
 
@@ -616,8 +588,6 @@ button[hidden] {
                       stroke-width=".8"/>
 
             </svg>
-
-            <!-- SOLAPA DEL SOBRE -->
 
             <svg class="flap"
                  viewBox="0 0 320 205"
@@ -668,8 +638,6 @@ button[hidden] {
 
             </svg>
 
-            <!-- SELLO DEFINITIVO -->
-
             <button id="open"
                     class="seal"
                     aria-label="Abrir nuestra invitación">
@@ -685,9 +653,7 @@ button[hidden] {
             Toca el sello para abrir nuestra invitación
         </p>
 
-        <div aria-hidden="true">
-            ♡
-        </div>
+        <div aria-hidden="true">♡</div>
 
         <p class="welcome-date">
             05 · 06 · 2027
@@ -697,11 +663,9 @@ button[hidden] {
 
 </div>
 
-<!-- INVITACIÓN PRINCIPAL -->
+<!-- INICIO DE LA INVITACIÓN -->
 
 <main id="main" hidden>
-
-<!-- PORTADA -->
 
 <section class="hero paper">
 
@@ -715,13 +679,10 @@ button[hidden] {
 
     <div class="inner">
 
-        <p class="small">
-            ¡Nos casamos!
-        </p>
+        <p class="small">¡Nos casamos!</p>
 
         <h1>
-            Isabel
-            <br>
+            Isabel<br>
             <span style="color:var(--blue)">
                 &amp; Víctor
             </span>
@@ -731,21 +692,51 @@ button[hidden] {
 
         <div class="date">
 
-            <span class="small">
-                Sábado
-            </span>
+            <span class="small">Sábado</span>
 
             <strong>05</strong>
 
-            <span class="small">
-                Junio
-            </span>
+            <span class="small">Junio</span>
 
         </div>
 
-        <p class="small">
-            2027
+        <p class="small">2027</p>
+
+    </div>
+
+</section>
+
+<!-- NUESTRA CANCIÓN: BOLE CHUDIYAN -->
+
+<section class="paper song">
+
+    <div class="inner">
+
+        <p class="small">Nuestra canción</p>
+
+        <h2>Bole Chudiyan</h2>
+
+        <p>Jatin-Lalit</p>
+
+        <iframe
+            id="youtubeMusic"
+            title="Bole Chudiyan"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+
+        <p style="font-size:16px;font-style:italic">
+            Una canción para acompañar nuestra historia.
         </p>
+
+        <a href="https://www.youtube.com/watch?v=LxFn0GbZK-o"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Escuchar en YouTube
+
+        </a>
 
     </div>
 
@@ -775,9 +766,7 @@ button[hidden] {
             El comienzo de nuestro para siempre
         </p>
 
-        <h2>
-            Cada día más cerca
-        </h2>
+        <h2>Cada día más cerca</h2>
 
         <div class="count">
 
@@ -813,9 +802,7 @@ button[hidden] {
 
     <div class="inner reveal">
 
-        <h2>
-            Nuestra historia
-        </h2>
+        <h2>Nuestra historia</h2>
 
         <p>
             De todos los caminos posibles,
@@ -831,7 +818,7 @@ button[hidden] {
 
     <div class="gallery reveal">
 
-        <!-- FOTO 1 EN BLANCO Y NEGRO -->
+        <!-- FOTO 1: BLANCO Y NEGRO -->
 
         <div class="photo bw">
 
@@ -845,7 +832,7 @@ button[hidden] {
 
         </div>
 
-        <!-- FOTO 2 A COLOR -->
+        <!-- FOTO 2: A COLOR -->
 
         <div class="photo">
 
@@ -859,7 +846,7 @@ button[hidden] {
 
         </div>
 
-        <!-- FOTO 3 ISLA DE PASCUA A COLOR -->
+        <!-- FOTO 3: ISLA DE PASCUA A COLOR -->
 
         <div class="photo">
 
@@ -867,7 +854,7 @@ button[hidden] {
                 Nuestro para siempre
             </span>
 
-            <img src="foto3.jpg"
+            <img src="foto3.jpg?v=18"
                  alt="Isabel y Víctor en Isla de Pascua"
                  onerror="this.hidden=true">
 
@@ -877,37 +864,25 @@ button[hidden] {
 
 </section>
 
-<!-- CEREMONIA Y CELEBRACIÓN -->
+<!-- CEREMONIA Y RECEPCIÓN -->
 
 <section class="paper">
 
     <div class="inner reveal">
 
-        <p class="small">
-            05 · 06 · 2027
-        </p>
+        <p class="small">05 · 06 · 2027</p>
 
-        <h2>
-            El gran día
-        </h2>
+        <h2>El gran día</h2>
 
         <div class="timeline">
 
-            <strong>
-                Ceremonia religiosa
-            </strong>
+            <strong>Ceremonia religiosa</strong>
 
-            <p>
-                Horario y lugar por confirmar.
-            </p>
+            <p>Horario y lugar por confirmar.</p>
 
-            <strong>
-                Recepción y celebración
-            </strong>
+            <strong>Recepción y celebración</strong>
 
-            <p>
-                Próximamente más información.
-            </p>
+            <p>Próximamente más información.</p>
 
         </div>
 
@@ -915,15 +890,13 @@ button[hidden] {
 
 </section>
 
-<!-- REGALOS -->
+<!-- LISTA DE NOVIOS -->
 
 <section class="sage">
 
     <div class="inner reveal">
 
-        <h2>
-            Regalos
-        </h2>
+        <h2>Regalos</h2>
 
         <p>
             El mejor regalo será compartir
@@ -949,13 +922,9 @@ button[hidden] {
 
     <div class="inner reveal">
 
-        <h2>
-            Confirma tu asistencia
-        </h2>
+        <h2>Confirma tu asistencia</h2>
 
-        <p>
-            Nos encantaría contar contigo.
-        </p>
+        <p>Nos encantaría contar contigo.</p>
 
         <button disabled>
             Confirmaciones próximamente
@@ -973,181 +942,126 @@ button[hidden] {
 
 <footer>
 
-    <p>
-        Con mucho cariño
-    </p>
+    <p>Con mucho cariño</p>
 
     <h1 style="font-size:64px">
         Isabel &amp; Víctor
     </h1>
 
-    <p>
-        05 · 06 · 2027
-    </p>
+    <p>05 · 06 · 2027</p>
 
 </footer>
 
 </main>
 
-<!-- MÚSICA DE FONDO -->
-
-<audio id="music"
-       loop
-       preload="none">
-</audio>
-
-<button id="musicButton"
-        hidden
-        aria-label="Pausar o reproducir música">
-    ♫
-</button>
+<!-- FUNCIONAMIENTO DE LA INVITACIÓN -->
 
 <script>
 
-/* CONFIGURACIÓN DE MÚSICA */
+const cover = document.getElementById('cover');
 
-// Pendiente incorporar nuestra canción.
+const main = document.getElementById('main');
 
-const musicFile = '';
+/* IDENTIFICADOR DEL VIDEO DE YOUTUBE */
 
-const audio =
-    document.getElementById('music');
+const videoId = 'LxFn0GbZK-o';
 
-const musicButton =
-    document.getElementById('musicButton');
+/* APERTURA DEL SOBRE Y REPRODUCCIÓN */
 
-if (musicFile) {
+document.getElementById('open')
+    .addEventListener('click', () => {
 
-    audio.src = musicFile;
-
-    musicButton.onclick = () => {
-
-        if (audio.paused) {
-
-            audio.play().catch(() => {});
-
-        } else {
-
-            audio.pause();
-
-        }
-
-    };
-
-}
-
-/* APERTURA DEL SOBRE */
-
-const cover =
-    document.getElementById('cover');
-
-const main =
-    document.getElementById('main');
-
-document.getElementById('open').onclick = function() {
-
-    this.disabled = true;
-
-    document.getElementById('envelope')
-        .classList.add('opened');
-
-    if (musicFile) {
-
-        musicButton.hidden = false;
-
-        audio.play().catch(() => {});
-
-    }
-
-    setTimeout(() => {
+        document.getElementById('envelope')
+            .classList.add('opened');
 
         main.hidden = false;
 
-        cover.classList.add('gone');
+        document.getElementById('youtubeMusic').src =
+            'https://www.youtube.com/embed/' +
+            videoId +
+            '?autoplay=1' +
+            '&playsinline=1' +
+            '&loop=1' +
+            '&playlist=' + videoId;
 
-        window.scrollTo(0, 0);
+        setTimeout(() => {
 
-        setTimeout(() => cover.remove(), 850);
+            cover.classList.add('gone');
 
-        document.querySelectorAll('.reveal')
-            .forEach(e => {
+            window.scrollTo(0,0);
 
-                if (observer) {
+        },850);
 
-                    observer.observe(e);
+        setTimeout(() => {
 
-                } else {
+            cover.hidden = true;
 
-                    e.classList.add('visible');
+        },1700);
 
-                }
-
-            });
-
-    }, 950);
-
-};
+    },{once:true});
 
 /* ANIMACIONES AL DESPLAZARSE */
 
-const observer =
-    'IntersectionObserver' in window
-    ? new IntersectionObserver(entries => {
+const elements = document.querySelectorAll('.reveal');
 
-        entries.forEach(e => {
+if ('IntersectionObserver' in window) {
 
-            if (e.isIntersecting) {
+    const observer = new IntersectionObserver(entries => {
 
-                e.target.classList.add('visible');
+        entries.forEach(entry => {
 
-                observer.unobserve(e.target);
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add('visible');
+
+                observer.unobserve(entry.target);
 
             }
 
         });
 
-    }, { threshold: .1 })
-    : null;
+    },{threshold:.12});
 
-/* FECHA DEL MATRIMONIO */
+    elements.forEach(el => observer.observe(el));
 
-const target = new Date(
-    '2027-06-05T00:00:00-04:00'
-).getTime();
+} else {
 
-/* CONTADOR EN TIEMPO REAL */
-
-function tick() {
-
-    let t = Math.max(
-        0,
-        Math.floor((target - Date.now()) / 1000)
-    );
-
-    const valores = [
-
-        ['d', Math.floor(t / 86400)],
-
-        ['h', Math.floor(t / 3600) % 24],
-
-        ['m', Math.floor(t / 60) % 60],
-
-        ['s', t % 60]
-
-    ];
-
-    for (const [id, v] of valores) {
-
-        document.getElementById(id).textContent =
-            String(v).padStart(2, '0');
-
-    }
+    elements.forEach(el => el.classList.add('visible'));
 
 }
 
-tick();
+/* FECHA DEL MATRIMONIO */
 
-setInterval(tick, 1000);
+const wedding = new Date(
+    '2027-06-05T00:00:00-04:00'
+).getTime();
+
+/* CUENTA REGRESIVA */
+
+function countdown() {
+
+    let t = Math.max(
+        0,
+        Math.floor((wedding - Date.now()) / 1000)
+    );
+
+    document.getElementById('d').textContent =
+        Math.floor(t / 86400);
+
+    document.getElementById('h').textContent =
+        Math.floor(t % 86400 / 3600);
+
+    document.getElementById('m').textContent =
+        Math.floor(t % 3600 / 60);
+
+    document.getElementById('s').textContent =
+        t % 60;
+
+}
+
+countdown();
+
+setInterval(countdown,1000);
 
 </script>
 
