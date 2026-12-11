@@ -5,6 +5,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
 
 <title>Isabel &amp; Víctor | 05.06.2027</title>
 
@@ -158,6 +159,51 @@ section {
     font-size:15px;
     letter-spacing:3px;
     margin:12px 0 0;
+}
+
+/* PERSONALIZACIÓN DEL INVITADO */
+
+.guest-information {
+    margin:22px auto 12px;
+    max-width:420px;
+    padding:0 12px;
+}
+
+.guest-name {
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:clamp(25px,6vw,34px);
+    font-weight:500;
+    color:var(--ink);
+    margin:0 0 8px;
+    overflow-wrap:anywhere;
+}
+
+.guest-seats {
+    font-size:19px;
+    font-style:italic;
+    margin:0;
+    color:var(--ink);
+}
+
+.guest-line {
+    width:50px;
+    height:1px;
+    background:var(--green);
+    margin:15px auto;
+}
+
+.guest-welcome {
+    margin:30px auto 0;
+    max-width:500px;
+}
+
+.guest-welcome p {
+    margin-bottom:10px;
+}
+
+.guest-welcome-name {
+    font-size:30px;
+    font-weight:500;
 }
 
 /* SOBRE VERDE SALVIA */
@@ -454,6 +500,19 @@ footer {
     z-index:30;
 }
 
+/* CONFIRMACIÓN DE ASISTENCIA */
+
+.rsvp-guest {
+    font-size:25px;
+    margin:20px 0 8px;
+}
+
+.rsvp-seats {
+    font-size:19px;
+    font-style:italic;
+    margin:0 0 25px;
+}
+
 /* ADAPTACIÓN A CELULARES */
 
 @media(max-width:450px) {
@@ -474,6 +533,10 @@ footer {
         right:16px;
         width:44px;
         height:44px;
+    }
+
+    .guest-information {
+        margin-top:18px;
     }
 }
 
@@ -684,13 +747,34 @@ footer {
 
     <div class="inner">
 
-        <p class="small">
+        <p class="small" id="coverLabel">
             Una invitación para ti
         </p>
 
         <h1 class="welcome-names">
             Isabel &amp; Víctor
         </h1>
+
+        <!-- NOMBRE Y CUPOS PERSONALIZADOS -->
+
+        <div id="guestInformation"
+             class="guest-information"
+             aria-live="polite"
+             hidden>
+
+            <div class="guest-line"></div>
+
+            <p id="guestName"
+               class="guest-name">
+            </p>
+
+            <p id="guestSeats"
+               class="guest-seats">
+            </p>
+
+        </div>
+
+        <!-- SOBRE -->
 
         <div class="envelope" id="envelope">
 
@@ -840,6 +924,29 @@ footer {
         </div>
 
         <p class="small">2027</p>
+
+        <!-- BIENVENIDA PERSONALIZADA -->
+
+        <div id="guestWelcome"
+             class="guest-welcome"
+             hidden>
+
+            <div class="guest-line"></div>
+
+            <p id="welcomeGuestName"
+               class="guest-welcome-name">
+            </p>
+
+            <p>
+                Nos hace mucha ilusión compartir
+                este día tan especial contigo.
+            </p>
+
+            <p id="welcomeGuestSeats"
+               style="font-style:italic;font-size:19px;">
+            </p>
+
+        </div>
 
     </div>
 
@@ -1017,7 +1124,7 @@ footer {
 
 <!-- CONFIRMACIÓN DE ASISTENCIA -->
 
-<section class="paper">
+<section class="paper" id="rsvpSection">
 
     <svg class="flower top" viewBox="0 0 200 200">
         <use href="#bouquet"/>
@@ -1029,12 +1136,35 @@ footer {
 
         <p>Nos encantaría contar contigo.</p>
 
-        <button disabled>
+        <!-- DATOS PERSONALIZADOS -->
+
+        <div id="rsvpGuestInformation" hidden>
+
+            <p id="rsvpGuestName"
+               class="rsvp-guest">
+            </p>
+
+            <p id="rsvpGuestSeats"
+               class="rsvp-seats">
+            </p>
+
+        </div>
+
+        <!-- CONFIRMACIONES DESHABILITADAS -->
+
+        <button id="rsvpButton"
+                type="button"
+                disabled>
+
             Confirmaciones próximamente
+
         </button>
 
-        <p style="font-size:16px;margin-top:16px">
+        <p id="rsvpMessage"
+           style="font-size:16px;margin-top:16px">
+
             El formulario aún no está habilitado.
+
         </p>
 
     </div>
@@ -1061,7 +1191,9 @@ footer {
 
 <script>
 
-/* ELEMENTOS PRINCIPALES */
+/* =====================================
+   1. ELEMENTOS PRINCIPALES
+===================================== */
 
 const cover = document.getElementById('cover');
 
@@ -1071,17 +1203,290 @@ const envelope = document.getElementById('envelope');
 
 const openButton = document.getElementById('open');
 
-/* CONFIGURACIÓN DE LA MÚSICA */
+/* =====================================
+   2. CONFIGURACIÓN DE GOOGLE SHEETS
+===================================== */
 
-const music = document.getElementById('backgroundMusic');
+const URL_APPS_SCRIPT =
+    "https://script.google.com/macros/s/AKfycbztwoXKhMyJiFsNXaleU-Sf-rkutsHkdz5R4lbo4t0oCKNdkrzCuwRlRiMqQ3TCIPOKBQ/exec";
 
-const musicButton = document.getElementById('musicButton');
+const parametrosInvitacion =
+    new URLSearchParams(window.location.search);
 
-const musicIcon = document.getElementById('musicIcon');
+const codigoInvitado =
+    parametrosInvitacion.get("invitado");
 
-const pauseIcon = document.getElementById('pauseIcon');
+let datosInvitado = null;
 
-const musicMessage = document.getElementById('musicMessage');
+/* =====================================
+   3. PERSONALIZACIÓN DEL INVITADO
+===================================== */
+
+const guestInformation =
+    document.getElementById("guestInformation");
+
+const guestName =
+    document.getElementById("guestName");
+
+const guestSeats =
+    document.getElementById("guestSeats");
+
+const guestWelcome =
+    document.getElementById("guestWelcome");
+
+const welcomeGuestName =
+    document.getElementById("welcomeGuestName");
+
+const welcomeGuestSeats =
+    document.getElementById("welcomeGuestSeats");
+
+const rsvpGuestInformation =
+    document.getElementById("rsvpGuestInformation");
+
+const rsvpGuestName =
+    document.getElementById("rsvpGuestName");
+
+const rsvpGuestSeats =
+    document.getElementById("rsvpGuestSeats");
+
+const rsvpMessage =
+    document.getElementById("rsvpMessage");
+
+/* TEXTO SEGÚN CANTIDAD DE CUPOS */
+
+function textoCupos(cupos) {
+
+    if (cupos === 1) {
+
+        return "Hemos reservado 1 lugar para ti.";
+
+    }
+
+    return "Hemos reservado " +
+           cupos +
+           " lugares para ti.";
+
+}
+
+/* MOSTRAR INVITACIÓN PERSONALIZADA */
+
+function mostrarInvitado(datos) {
+
+    datosInvitado = datos;
+
+    const nombre = String(datos.invitado);
+
+    const cupos = Number(datos.cupos);
+
+    const mensajeCupos = textoCupos(cupos);
+
+    /* PORTADA */
+
+    guestName.textContent = nombre;
+
+    guestSeats.textContent = mensajeCupos;
+
+    guestInformation.hidden = false;
+
+    /* BIENVENIDA INTERIOR */
+
+    welcomeGuestName.textContent = nombre;
+
+    welcomeGuestSeats.textContent = mensajeCupos;
+
+    guestWelcome.hidden = false;
+
+    /* CONFIRMACIÓN DE ASISTENCIA */
+
+    rsvpGuestName.textContent = nombre;
+
+    rsvpGuestSeats.textContent = mensajeCupos;
+
+    rsvpGuestInformation.hidden = false;
+
+    if (datos.estado === "Aceptada") {
+
+        rsvpMessage.textContent =
+            "Tu asistencia ya se encuentra confirmada.";
+
+    } else if (datos.estado === "Rechazada") {
+
+        rsvpMessage.textContent =
+            "Hemos recibido tu respuesta. Muchas gracias.";
+
+    } else {
+
+        rsvpMessage.textContent =
+            "Próximamente podrás confirmar tu asistencia.";
+
+    }
+
+}
+
+/* MOSTRAR ERROR DE CONSULTA */
+
+function mostrarErrorInvitacion(titulo,mensaje) {
+
+    datosInvitado = null;
+
+    guestInformation.hidden = false;
+
+    guestName.textContent = titulo;
+
+    guestSeats.textContent = mensaje;
+
+    guestWelcome.hidden = true;
+
+    rsvpGuestInformation.hidden = true;
+
+    rsvpMessage.textContent =
+        "No se pudo verificar tu invitación.";
+
+}
+
+/* CONSULTAR GOOGLE SHEETS */
+
+async function cargarInvitado() {
+
+    /* SI NO HAY CÓDIGO, MOSTRAR VERSIÓN GENERAL */
+
+    if (!codigoInvitado) {
+
+        guestInformation.hidden = true;
+
+        guestWelcome.hidden = true;
+
+        rsvpGuestInformation.hidden = true;
+
+        return;
+
+    }
+
+    /* MOSTRAR MENSAJE DE CARGA */
+
+    guestInformation.hidden = false;
+
+    guestName.textContent =
+        "Preparando tu invitación...";
+
+    guestSeats.textContent =
+        "Un momento, por favor.";
+
+    /* VALIDAR FORMATO DEL CÓDIGO */
+
+    if (!/^[a-f0-9]{32}$/i.test(codigoInvitado)) {
+
+        mostrarErrorInvitacion(
+            "Invitación no encontrada",
+            "Por favor, verifica tu enlace."
+        );
+
+        return;
+
+    }
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(() => {
+
+        controller.abort();
+
+    },15000);
+
+    try {
+
+        const urlConsulta =
+            URL_APPS_SCRIPT +
+            "?invitado=" +
+            encodeURIComponent(codigoInvitado);
+
+        const respuesta = await fetch(
+            urlConsulta,
+            {
+                method:"GET",
+                cache:"no-store",
+                credentials:"omit",
+                referrerPolicy:"no-referrer",
+                signal:controller.signal
+            }
+        );
+
+        if (!respuesta.ok) {
+
+            throw new Error(
+                "Error al conectar con Google Sheets"
+            );
+
+        }
+
+        const datos = await respuesta.json();
+
+        if (!datos.ok) {
+
+            mostrarErrorInvitacion(
+                "Invitación no encontrada",
+                "Por favor, verifica tu enlace."
+            );
+
+            return;
+
+        }
+
+        const cupos = Number(datos.cupos);
+
+        if (
+            typeof datos.invitado !== "string" ||
+            !datos.invitado.trim() ||
+            !Number.isInteger(cupos) ||
+            cupos < 1
+        ) {
+
+            throw new Error(
+                "Los datos del invitado no son válidos"
+            );
+
+        }
+
+        mostrarInvitado(datos);
+
+    } catch (error) {
+
+        console.error(
+            "Error al cargar la invitación:",
+            error
+        );
+
+        mostrarErrorInvitacion(
+            "No pudimos cargar tu invitación",
+            "Por favor, vuelve a cargar la página."
+        );
+
+    } finally {
+
+        clearTimeout(timeout);
+
+    }
+
+}
+
+/* =====================================
+   4. CONFIGURACIÓN DE LA MÚSICA
+===================================== */
+
+const music =
+    document.getElementById('backgroundMusic');
+
+const musicButton =
+    document.getElementById('musicButton');
+
+const musicIcon =
+    document.getElementById('musicIcon');
+
+const pauseIcon =
+    document.getElementById('pauseIcon');
+
+const musicMessage =
+    document.getElementById('musicMessage');
 
 /* VOLUMEN DE LA MÚSICA: 40% */
 
@@ -1099,21 +1504,29 @@ music.loop = true;
 
 function updateMusicButton() {
 
-    const playing = !music.paused && !music.ended;
+    const playing =
+        !music.paused && !music.ended;
 
     musicIcon.hidden = !playing;
 
     pauseIcon.hidden = playing;
 
-    musicButton.classList.toggle('playing', playing);
+    musicButton.classList.toggle(
+        'playing',
+        playing
+    );
 
     musicButton.setAttribute(
         'aria-label',
-        playing ? 'Pausar música' : 'Reproducir música'
+        playing
+            ? 'Pausar música'
+            : 'Reproducir música'
     );
 
     musicButton.title =
-        playing ? 'Pausar música' : 'Reproducir música';
+        playing
+            ? 'Pausar música'
+            : 'Reproducir música';
 
 }
 
@@ -1149,9 +1562,13 @@ function playMusic() {
 
         playPromise.then(() => {
 
+            if (music.paused) return;
+
             musicMessage.hidden = true;
 
             updateMusicButton();
+
+            let fadeVolume = 0.02;
 
             fadeTimer = setInterval(() => {
 
@@ -1163,14 +1580,14 @@ function playMusic() {
 
                 }
 
-                const nextVolume = Math.min(
+                fadeVolume = Math.min(
                     targetVolume,
-                    music.volume + 0.02
+                    fadeVolume + 0.02
                 );
 
-                music.volume = nextVolume;
+                music.volume = fadeVolume;
 
-                if (music.volume >= targetVolume) {
+                if (fadeVolume >= targetVolume) {
 
                     clearInterval(fadeTimer);
 
@@ -1239,11 +1656,20 @@ musicButton.addEventListener('click', () => {
 
 /* SINCRONIZAR EL ESTADO DEL BOTÓN */
 
-music.addEventListener('play', updateMusicButton);
+music.addEventListener(
+    'play',
+    updateMusicButton
+);
 
-music.addEventListener('pause', updateMusicButton);
+music.addEventListener(
+    'pause',
+    updateMusicButton
+);
 
-music.addEventListener('ended', updateMusicButton);
+music.addEventListener(
+    'ended',
+    updateMusicButton
+);
 
 music.addEventListener('error', () => {
 
@@ -1263,23 +1689,25 @@ music.addEventListener('error', () => {
 
 updateMusicButton();
 
-/* APERTURA DEL SOBRE */
+/* =====================================
+   5. APERTURA DEL SOBRE
+===================================== */
 
 openButton.addEventListener('click', () => {
 
-    /* Abrir el sobre */
+    /* ABRIR EL SOBRE */
 
     envelope.classList.add('opened');
 
-    /* Mostrar invitación */
+    /* MOSTRAR INVITACIÓN */
 
     main.hidden = false;
 
-    /* Iniciar música al tocar el sello */
+    /* INICIAR MÚSICA */
 
     playMusic();
 
-    /* Ocultar portada */
+    /* OCULTAR PORTADA */
 
     setTimeout(() => {
 
@@ -1289,7 +1717,7 @@ openButton.addEventListener('click', () => {
 
     },850);
 
-    /* Mostrar botón musical */
+    /* MOSTRAR BOTÓN MUSICAL */
 
     setTimeout(() => {
 
@@ -1303,49 +1731,71 @@ openButton.addEventListener('click', () => {
 
 },{once:true});
 
-/* ANIMACIONES AL DESPLAZARSE */
+/* =====================================
+   6. ANIMACIONES AL DESPLAZARSE
+===================================== */
 
-const elements = document.querySelectorAll('.reveal');
+const elements =
+    document.querySelectorAll('.reveal');
 
 if ('IntersectionObserver' in window) {
 
-    const observer = new IntersectionObserver(entries => {
+    const observer =
+        new IntersectionObserver(entries => {
 
-        entries.forEach(entry => {
+            entries.forEach(entry => {
 
-            if (entry.isIntersecting) {
+                if (entry.isIntersecting) {
 
-                entry.target.classList.add('visible');
+                    entry.target.classList.add(
+                        'visible'
+                    );
 
-                observer.unobserve(entry.target);
+                    observer.unobserve(
+                        entry.target
+                    );
 
-            }
+                }
 
-        });
+            });
 
-    },{threshold:.12});
+        },{threshold:.12});
 
-    elements.forEach(el => observer.observe(el));
+    elements.forEach(el => {
+
+        observer.observe(el);
+
+    });
 
 } else {
 
-    elements.forEach(el => el.classList.add('visible'));
+    elements.forEach(el => {
+
+        el.classList.add('visible');
+
+    });
 
 }
 
-/* FECHA DEL MATRIMONIO */
+/* =====================================
+   7. FECHA DEL MATRIMONIO
+===================================== */
 
 const wedding = new Date(
     '2027-06-05T00:00:00-04:00'
 ).getTime();
 
-/* CUENTA REGRESIVA */
+/* =====================================
+   8. CUENTA REGRESIVA
+===================================== */
 
 function countdown() {
 
     let t = Math.max(
         0,
-        Math.floor((wedding - Date.now()) / 1000)
+        Math.floor(
+            (wedding - Date.now()) / 1000
+        )
     );
 
     document.getElementById('d').textContent =
@@ -1362,9 +1812,17 @@ function countdown() {
 
 }
 
+/* =====================================
+   9. INICIAR INVITACIÓN
+===================================== */
+
 countdown();
 
 setInterval(countdown,1000);
+
+/* CARGAR DATOS DESDE GOOGLE SHEETS */
+
+cargarInvitado();
 
 </script>
 
