@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
@@ -380,30 +381,77 @@ footer {
     color:var(--paper);
 }
 
-/* NUESTRA CANCIÓN */
+/* BOTÓN FLOTANTE DE MÚSICA */
 
-.song {
-    padding:30px 20px 45px;
+.music-button {
+    position:fixed;
+    bottom:calc(22px + env(safe-area-inset-bottom, 0px));
+    right:22px;
+    width:48px;
+    height:48px;
+    padding:0;
+    border-radius:50%;
+    border:1px solid #FFFFFF80;
+    background:#9DAD94;
+    color:#FFFFFF;
+    box-shadow:0 4px 15px #42574435;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:30;
+    cursor:pointer;
+    transition:transform .3s,background .3s;
 }
 
-.song h2 {
-    font-family:'Great Vibes',cursive;
-    font-size:46px;
+.music-button:hover {
+    transform:scale(1.08);
+    background:#899B80;
 }
 
-.song iframe {
-    display:block;
-    width:100%;
-    max-width:420px;
-    height:240px;
-    margin:0 auto 15px;
-    border:0;
-    border-radius:8px;
+.music-button:focus-visible {
+    outline:2px solid var(--ink);
+    outline-offset:4px;
 }
 
-.song a {
+.music-button svg {
+    width:22px;
+    height:22px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.7;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.music-button.playing {
+    animation:musicPulse 3s infinite;
+}
+
+@keyframes musicPulse {
+
+    0%,100% {
+        box-shadow:0 4px 15px #42574435;
+    }
+
+    50% {
+        box-shadow:0 4px 18px #42574455,
+                   0 0 0 5px #9DAD9425;
+    }
+}
+
+.music-message {
+    position:fixed;
+    bottom:calc(80px + env(safe-area-inset-bottom, 0px));
+    right:22px;
+    max-width:240px;
+    background:var(--paper);
     color:var(--ink);
+    padding:12px 16px;
+    border:1px solid var(--green);
+    border-radius:8px;
     font-size:16px;
+    box-shadow:0 4px 15px #42574420;
+    z-index:30;
 }
 
 /* ADAPTACIÓN A CELULARES */
@@ -420,6 +468,12 @@ footer {
 
     .date {
         gap:12px;
+    }
+
+    .music-button {
+        right:16px;
+        width:44px;
+        height:44px;
     }
 }
 
@@ -441,6 +495,74 @@ footer {
 
 <body>
 
+<!-- MÚSICA DE FONDO EN MP3 -->
+
+<audio id="backgroundMusic"
+       preload="auto"
+       loop
+       playsinline>
+
+    <source src="musica.mp3" type="audio/mpeg">
+
+</audio>
+
+<!-- BOTÓN PARA PAUSAR Y REANUDAR -->
+
+<button id="musicButton"
+        class="music-button"
+        type="button"
+        aria-label="Reproducir música"
+        title="Reproducir música"
+        hidden>
+
+    <svg id="musicIcon"
+         viewBox="0 0 24 24"
+         aria-hidden="true">
+
+        <path d="M9 18V5l12-2v13"/>
+
+        <ellipse cx="6"
+                 cy="18"
+                 rx="3"
+                 ry="2.5"/>
+
+        <ellipse cx="18"
+                 cy="16"
+                 rx="3"
+                 ry="2.5"/>
+
+    </svg>
+
+    <svg id="pauseIcon"
+         viewBox="0 0 24 24"
+         aria-hidden="true"
+         hidden>
+
+        <path d="M9 18V5l12-2v13"/>
+
+        <ellipse cx="6"
+                 cy="18"
+                 rx="3"
+                 ry="2.5"/>
+
+        <ellipse cx="18"
+                 cy="16"
+                 rx="3"
+                 ry="2.5"/>
+
+        <path d="M3 3l18 18"
+              stroke-width="2.2"/>
+
+    </svg>
+
+</button>
+
+<div id="musicMessage"
+     class="music-message"
+     role="status"
+     hidden>
+</div>
+
 <!-- ILUSTRACIONES FLORALES -->
 
 <svg xmlns="http://www.w3.org/2000/svg"
@@ -451,30 +573,41 @@ footer {
 <defs>
 
 <g id="leaf">
+
     <path d="M0 0 Q-22 -20 0 -48 Q22 -20 0 0"
           fill="#9DAD94"/>
+
     <path d="M0 0V-42"
           stroke="#718773"
           opacity=".6"/>
+
 </g>
 
 <g id="bloom">
 
     <g fill="currentColor">
+
         <ellipse cy="-16" rx="10" ry="20"/>
+
         <ellipse cy="-16" rx="10" ry="20"
                  transform="rotate(60)"/>
+
         <ellipse cy="-16" rx="10" ry="20"
                  transform="rotate(120)"/>
+
         <ellipse cy="-16" rx="10" ry="20"
                  transform="rotate(180)"/>
+
         <ellipse cy="-16" rx="10" ry="20"
                  transform="rotate(240)"/>
+
         <ellipse cy="-16" rx="10" ry="20"
                  transform="rotate(300)"/>
+
     </g>
 
     <circle r="9" fill="#B9A579"/>
+
     <circle r="4" fill="#E7CB77"/>
 
 </g>
@@ -551,7 +684,9 @@ footer {
 
     <div class="inner">
 
-        <p class="small">Una invitación para ti</p>
+        <p class="small">
+            Una invitación para ti
+        </p>
 
         <h1 class="welcome-names">
             Isabel &amp; Víctor
@@ -640,6 +775,7 @@ footer {
 
             <button id="open"
                     class="seal"
+                    type="button"
                     aria-label="Abrir nuestra invitación">
 
                 <img src="sello.png"
@@ -682,10 +818,13 @@ footer {
         <p class="small">¡Nos casamos!</p>
 
         <h1>
+
             Isabel<br>
+
             <span style="color:var(--blue)">
                 &amp; Víctor
             </span>
+
         </h1>
 
         <div class="line"></div>
@@ -701,42 +840,6 @@ footer {
         </div>
 
         <p class="small">2027</p>
-
-    </div>
-
-</section>
-
-<!-- NUESTRA CANCIÓN: BOLE CHUDIYAN -->
-
-<section class="paper song">
-
-    <div class="inner">
-
-        <p class="small">Nuestra canción</p>
-
-        <h2>Bole Chudiyan</h2>
-
-        <p>Jatin-Lalit</p>
-
-        <iframe
-            id="youtubeMusic"
-            title="Bole Chudiyan"
-            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-        </iframe>
-
-        <p style="font-size:16px;font-style:italic">
-            Una canción para acompañar nuestra historia.
-        </p>
-
-        <a href="https://www.youtube.com/watch?v=LxFn0GbZK-o"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            Escuchar en YouTube
-
-        </a>
 
     </div>
 
@@ -958,47 +1061,247 @@ footer {
 
 <script>
 
+/* ELEMENTOS PRINCIPALES */
+
 const cover = document.getElementById('cover');
 
 const main = document.getElementById('main');
 
-/* IDENTIFICADOR DEL VIDEO DE YOUTUBE */
+const envelope = document.getElementById('envelope');
 
-const videoId = 'LxFn0GbZK-o';
+const openButton = document.getElementById('open');
 
-/* APERTURA DEL SOBRE Y REPRODUCCIÓN */
+/* CONFIGURACIÓN DE LA MÚSICA */
 
-document.getElementById('open')
-    .addEventListener('click', () => {
+const music = document.getElementById('backgroundMusic');
 
-        document.getElementById('envelope')
-            .classList.add('opened');
+const musicButton = document.getElementById('musicButton');
 
-        main.hidden = false;
+const musicIcon = document.getElementById('musicIcon');
 
-        document.getElementById('youtubeMusic').src =
-            'https://www.youtube.com/embed/' +
-            videoId +
-            '?autoplay=1' +
-            '&playsinline=1' +
-            '&loop=1' +
-            '&playlist=' + videoId;
+const pauseIcon = document.getElementById('pauseIcon');
 
-        setTimeout(() => {
+const musicMessage = document.getElementById('musicMessage');
 
-            cover.classList.add('gone');
+/* VOLUMEN DE LA MÚSICA: 40% */
 
-            window.scrollTo(0,0);
+const targetVolume = 0.40;
 
-        },850);
+let fadeTimer = null;
 
-        setTimeout(() => {
+let messageTimer = null;
 
-            cover.hidden = true;
+music.volume = targetVolume;
 
-        },1700);
+music.loop = true;
 
-    },{once:true});
+/* MOSTRAR ESTADO DE LA MÚSICA */
+
+function updateMusicButton() {
+
+    const playing = !music.paused && !music.ended;
+
+    musicIcon.hidden = !playing;
+
+    pauseIcon.hidden = playing;
+
+    musicButton.classList.toggle('playing', playing);
+
+    musicButton.setAttribute(
+        'aria-label',
+        playing ? 'Pausar música' : 'Reproducir música'
+    );
+
+    musicButton.title =
+        playing ? 'Pausar música' : 'Reproducir música';
+
+}
+
+/* MENSAJE SI NO SE PUEDE REPRODUCIR */
+
+function showMusicMessage(text) {
+
+    clearTimeout(messageTimer);
+
+    musicMessage.textContent = text;
+
+    musicMessage.hidden = false;
+
+    messageTimer = setTimeout(() => {
+
+        musicMessage.hidden = true;
+
+    },5000);
+
+}
+
+/* REPRODUCCIÓN CON VOLUMEN GRADUAL */
+
+function playMusic() {
+
+    clearInterval(fadeTimer);
+
+    music.volume = 0.02;
+
+    const playPromise = music.play();
+
+    if (playPromise !== undefined) {
+
+        playPromise.then(() => {
+
+            musicMessage.hidden = true;
+
+            updateMusicButton();
+
+            fadeTimer = setInterval(() => {
+
+                if (music.paused) {
+
+                    clearInterval(fadeTimer);
+
+                    return;
+
+                }
+
+                const nextVolume = Math.min(
+                    targetVolume,
+                    music.volume + 0.02
+                );
+
+                music.volume = nextVolume;
+
+                if (music.volume >= targetVolume) {
+
+                    clearInterval(fadeTimer);
+
+                }
+
+            },100);
+
+        }).catch(error => {
+
+            clearInterval(fadeTimer);
+
+            updateMusicButton();
+
+            if (error.name === 'NotAllowedError') {
+
+                showMusicMessage(
+                    'Toca el botón musical para escuchar nuestra canción.'
+                );
+
+            } else if (error.name !== 'AbortError') {
+
+                showMusicMessage(
+                    'No se pudo reproducir la canción. Intenta nuevamente.'
+                );
+
+            }
+
+            console.warn(
+                'No fue posible reproducir la música:',
+                error
+            );
+
+        });
+
+    }
+
+}
+
+/* PAUSAR MÚSICA */
+
+function pauseMusic() {
+
+    clearInterval(fadeTimer);
+
+    music.pause();
+
+    updateMusicButton();
+
+}
+
+/* BOTÓN FLOTANTE */
+
+musicButton.addEventListener('click', () => {
+
+    if (music.paused) {
+
+        playMusic();
+
+    } else {
+
+        pauseMusic();
+
+    }
+
+});
+
+/* SINCRONIZAR EL ESTADO DEL BOTÓN */
+
+music.addEventListener('play', updateMusicButton);
+
+music.addEventListener('pause', updateMusicButton);
+
+music.addEventListener('ended', updateMusicButton);
+
+music.addEventListener('error', () => {
+
+    clearInterval(fadeTimer);
+
+    updateMusicButton();
+
+    if (!musicButton.hidden) {
+
+        showMusicMessage(
+            'No se encontró la canción o el archivo no es compatible.'
+        );
+
+    }
+
+});
+
+updateMusicButton();
+
+/* APERTURA DEL SOBRE */
+
+openButton.addEventListener('click', () => {
+
+    /* Abrir el sobre */
+
+    envelope.classList.add('opened');
+
+    /* Mostrar invitación */
+
+    main.hidden = false;
+
+    /* Iniciar música al tocar el sello */
+
+    playMusic();
+
+    /* Ocultar portada */
+
+    setTimeout(() => {
+
+        cover.classList.add('gone');
+
+        window.scrollTo(0,0);
+
+    },850);
+
+    /* Mostrar botón musical */
+
+    setTimeout(() => {
+
+        cover.hidden = true;
+
+        musicButton.hidden = false;
+
+        updateMusicButton();
+
+    },1700);
+
+},{once:true});
 
 /* ANIMACIONES AL DESPLAZARSE */
 
